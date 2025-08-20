@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}{{ header.logo_text|default:"Лендинг" }}{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'example_local__ru/style.css' %}">
+    {% block head_extra %}{% endblock %}
+</head>
+<body>
+{% block content %}{% endblock %}
+{% block scripts_extra %}{% endblock %}
+</body>
+</html>

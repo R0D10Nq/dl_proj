@@ -1,0 +1,186 @@
+// style.scss
+// Стили для первого экрана (first-screen)
+// Использует БЭМ, поддерживает адаптив и анимации переключателя
+
+.first-screen {
+  background: #eaf2fc;
+  padding: 0 0 48px 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  position: relative;
+}
+
+.first-screen__container {
+  max-width: 1200px;
+  margin: 40px auto 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  position: relative;
+  background: #13223a;
+  border-radius: 16px 16px 0 0;
+  padding: 48px 48px 0 48px;
+  min-height: 420px;
+  box-shadow: 0 8px 32px #0002;
+}
+
+.first-screen__content {
+  color: #fff;
+  text-align: left;
+  z-index: 2;
+  max-width: 520px;
+}
+
+.first-screen__tabs {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.first-screen__tab {
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: #fff;
+  background: none;
+  border: none;
+  padding: 8px 24px;
+  border-radius: 32px;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+
+  &.first-screen__tab_active {
+    background: #2563ea;
+    color: #fff;
+  }
+
+  &:disabled {
+    background: #fff2;
+    color: #bfc6d1;
+    cursor: default;
+  }
+}
+
+.first-screen__title {
+  font-size: 2.7rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  line-height: 1.1;
+  letter-spacing: -1px;
+}
+
+.first-screen__title_accent {
+  color: #4ca6ff;
+  font-weight: 800;
+  display: block;
+}
+
+.first-screen__desc {
+  font-size: 1.12rem;
+  margin-bottom: 28px;
+  color: #d0e3fa;
+}
+
+.first-screen__old-price {
+  color: #fff;
+  text-decoration: line-through;
+  margin: 0 8px 0 16px;
+  font-size: 1rem;
+  opacity: 0.6;
+}
+
+.first-screen__free {
+  color: #48e58a;
+  font-weight: 700;
+  font-size: 1.08rem;
+  margin-left: 6px;
+}
+
+.first-screen__cta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #2563ea;
+  color: #fff;
+  border-radius: 12px;
+  padding: 18px 32px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+  margin-top: 10px;
+  text-decoration: none;
+  box-shadow: 0 2px 12px #2563ea22;
+  transition: background .2s;
+
+  &:hover {
+    background: #1d4fc1;
+  }
+}
+
+.first-screen__cta-icon img {
+  vertical-align: middle;
+}
+
+.first-screen__note {
+  color: #bfc6d1;
+  font-size: 0.95rem;
+  margin-top: 8px;
+}
+
+.first-screen__image-wrap {
+  position: relative;
+  min-width: 380px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+.first-screen__image {
+  width: 320px;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 0 0 24px 24px;
+  box-shadow: 0 8px 32px #0003;
+  background: #eaf2fc;
+}
+
+.first-screen__star {
+  position: absolute;
+  top: -32px;
+  right: -44px;
+  z-index: 5;
+}
+
+@media (max-width: 900px) {
+  .first-screen__container {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 32px 16px 0 16px;
+    min-height: 0;
+  }
+  .first-screen__image-wrap {
+    min-width: 0;
+    justify-content: center;
+    margin-top: 32px;
+  }
+  .first-screen__image {
+    width: 240px;
+    height: 300px;
+  }
+}
+
+@media (max-width: 600px) {
+  .first-screen__container {
+    padding: 0 0 0 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .first-screen__title {
+    font-size: 1.7rem;
+  }
+  .first-screen__image {
+    width: 150px;
+    height: 180px;
+  }
+}

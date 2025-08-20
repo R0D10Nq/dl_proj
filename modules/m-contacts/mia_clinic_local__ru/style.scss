@@ -1,0 +1,42 @@
+.m-contacts {
+  background: #f0f4fa;
+  padding: 40px 0;
+
+  .m-contacts__title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 24px;
+  }
+
+  .m-contacts__info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .m-contacts__item {
+    .m-contacts__label {
+      font-weight: 600;
+      margin-right: 8px;
+    }
+
+    .m-contacts__value {
+      color: #2876d3;
+    }
+  }
+
+  .m-contacts__map {
+    display: flex;
+    justify-content: center;
+
+    img {
+      width: 320px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #ddd;
+    }
+  }
+}

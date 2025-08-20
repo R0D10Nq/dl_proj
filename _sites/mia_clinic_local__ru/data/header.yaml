@@ -1,0 +1,9 @@
+logo_text: "LOGO TEXT"
+phone: "+7 (999) 123-45-67"
+menu:
+  - label: "Главная"
+    url: "/"
+  - label: "О нас"
+    url: "/about/"
+  - label: "Контакты"
+    url: "/contacts/"

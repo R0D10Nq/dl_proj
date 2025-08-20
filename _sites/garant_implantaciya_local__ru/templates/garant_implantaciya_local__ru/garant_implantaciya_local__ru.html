@@ -1,0 +1,11 @@
+{% extends "garant_implantaciya_local__ru/base.html" %}
+{% load static %}
+{% block head_extra %}
+{% endblock %}
+{% block content %}
+    {% for tpl in tpls %}
+        {% include tpl %}
+    {% endfor %}
+{% endblock %}
+{% block scripts_extra %}
+{% endblock %}

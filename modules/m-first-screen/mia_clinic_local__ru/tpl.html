@@ -1,0 +1,39 @@
+{% load all_tags %}
+{% load static %}
+<section class="first-screen">
+    <div class="first-screen__container">
+        <div class="first-screen__content">
+            <div class="first-screen__tabs">
+                <button class="first-screen__tab first-screen__tab_active" type="button" data-tab="braces">Брекеты
+                </button>
+                <button class="first-screen__tab" type="button" data-tab="aligners">Элайнеры</button>
+            </div>
+            <h1 class="first-screen__title">
+                <span class="first-screen__title-main">Исправим прикус<br>брекетами</span>
+                <span class="first-screen__title_accent">раз<br>и навсегда</span>
+            </h1>
+            <div class="first-screen__desc">
+                Консультация ортодонта, 3D-диагностика и план лечения<br>
+                от консилиума врачей <span class="first-screen__old-price">7 500 ₽</span> <span
+                    class="first-screen__free">БЕСПЛАТНО</span>
+            </div>
+            <a href="#consult" class="first-screen__cta">
+                Получить бесплатную консультацию
+                <span class="first-screen__cta-icon">
+          <img src="{% static 'mia_clinic_local__ru/img/arrow.svg' %}" alt="→" width="24" height="24" loading="lazy">
+        </span>
+            </a>
+            <div class="first-screen__note">*принимаем пациентов старше 14 лет</div>
+        </div>
+        <div class="first-screen__image-wrap">
+            <img src="{% static 'mia_clinic_local__ru/img/first-screen-braces.jpg' %}" alt="Пациентка клиники"
+                 class="first-screen__image" loading="lazy" data-img-braces>
+            <img src="{% static 'mia_clinic_local__ru/img/first-screen-aligners.jpg' %}" alt="Пациент клиники"
+                 class="first-screen__image" loading="lazy" data-img-aligners style="display:none;">
+            <span class="first-screen__star">
+        <img src="{% static 'mia_clinic_local__ru/img/star.svg' %}" alt="звёздочка" width="64" height="64"
+             loading="lazy">
+      </span>
+        </div>
+    </div>
+</section>

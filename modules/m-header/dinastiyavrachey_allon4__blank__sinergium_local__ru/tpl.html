@@ -1,0 +1,94 @@
+{% load all_tags %}
+
+{% if check_holidays and holidays %}
+    <section class="banner-holidays" data-js-scroll-target="banner-holidays">
+        <div class="row">
+            {% if holidays_text and holidays_text != 'false' %}
+                <h2 class="h2">{{ holidays }}</h2>
+            {% endif %}
+        </div>
+    </section>
+{% endif %}
+
+<header class="header{% if check_holidays and holidays %} header_holidays{% endif %} chunk-panel-container"
+        data-js-scroll-target="header" data-js="header">
+    <div class="row">
+        <div class="header__grid">
+
+            <div class="header__logo-wrapper">
+                {% if active_logo %}
+                    <a href="/" class="header__logo">
+                        {% img_tag header.logo class="logo" width=header.width height=header.height alt="Логотип клиники" without_lazy=True %}
+                    </a>
+                {% else %}
+                    <div class="header__logo">
+                        {% img_tag header.logo class="logo" width=header.width height=header.height alt="Логотип клиники" without_lazy=True %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="header__address">
+                {% if affiliates.instance.list|length == 1 %}
+                    {% if affiliates.instance.list.1.metro %}
+                        <span>
+                            {% if address_prefix != 'false' %}
+                                {{ header.address_prefix }}
+                            {% endif %}
+                            м.&nbsp;{{ affiliates.instance.list.1.metro|safe }}
+                        </span>
+                    {% endif %}
+
+                    {{ affiliates.instance.list.1.address|safe }}
+                {% endif %}
+                {% if affiliates.instance.list|length > 1 %}
+                    <div class="tippy-info" data-js="tooltip">
+                        <i class="link_dashed" data-js="tooltip-button">
+                            <span class="header__place">
+                                {% affiliates_count affiliates_list=affiliates.instance.list %}
+                                {% if header_place != 'false' %}
+                                    {{ header.place }}
+                                {% endif %}
+                            </span>
+                        </i>
+                        <div data-js="tooltip-html">
+                            <div>
+                                {% for id, address in affiliates.instance.list.items %}
+                                    <div>
+                                        {% if address.metro %}
+                                            <span class="nobr">м. {{ address.metro|safe }}</span>
+                                        {% endif %}
+                                        {% if address.city %}
+                                            <span class="nobr">г. {{ address.city|safe }}</span>
+                                        {% endif %}
+                                        {% if address.address %}
+                                            <span>{{ address.address|safe }}</span>
+                                        {% endif %}
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="header__work-time">
+                {{ work_hour }}
+                {% if work_days != 'false' %}
+                    <span>{{ work_days }}</span>
+                {% endif %}
+            </div>
+            <div class="header__phone">
+                <a href="tel:{{ header.phone }}" class="phone nobr">
+                    {{ phone|safe }}
+                </a>
+                <div style="display: none;">{{ header.phone|safe }}</div>
+                <div class="{{ working_status_class }}">
+                    <span class="indication_active">{{ header.we_in_touch }}</span>
+                    <span class="indication_inactive">{{ header.we_not_in_touch }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{ parent_id }}
+</header>

@@ -1,0 +1,1648 @@
+// Простой миксин для флекса
+@mixin flex($width, $margin: null, $padding: null, $wrap: null, $grow: 0) {
+  justify-content: flex-start;
+
+  @if $margin {
+    margin-left: -$margin;
+    margin-right: -$margin;
+  }
+
+  @if $wrap {
+    flex-wrap: $wrap;
+  } @else {
+    flex-wrap: wrap;
+  }
+
+  display: flex;
+
+  & > * {
+    @if $padding {
+      padding-left: $padding;
+      padding-right: $padding;
+    } @else if $margin {
+      margin-left: $margin;
+      margin-right: $margin;
+    }
+
+    @if $grow {
+      flex: $grow 1 $width;
+    } @else {
+      flex: 0 1 $width;
+    }
+  }
+}
+
+// Выравнивание по центру
+@mixin flex-middle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// Выравнивание по вертикали
+@mixin flex-vertical {
+  display: flex;
+  align-items: center;
+}
+
+// Выравнивание по горизонтали
+@mixin flex-horizontal() {
+  display: flex;
+  justify-content: center;
+}
+
+@mixin employee-certificates($count: 1, $margin: null) {
+
+  @for $i from 1 through $count {
+
+    @if ($i == 1) {
+      &:nth-child(#{$i}) {
+        z-index: - $i + $count;
+      }
+    } @else {
+      &:nth-child(#{$i}) {
+        z-index: - $i + $count;
+        margin-left: $margin;
+      }
+    }
+
+  }
+}
+
+@mixin placeholder-after($width:null, $height:null) {
+  $ratio: calc($height / $width * 100);
+  position: relative;
+
+  &::after {
+    content: '';
+    display: block;
+    height: 0;
+    padding-top: calc(($height / $width * 100) * 1%);
+  }
+
+  img {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+}
+
+// Медиа выражения
+
+@mixin laptop {
+  @media screen and (max-width: $desktop-width) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media screen and (max-width: $laptop-width - 1px) {
+    @content;
+  }
+}
+
+@mixin mobile {
+  @media screen and (max-width: $tablet-width - 1px) {
+    @content;
+  }
+}
+
+@mixin mobile-small {
+  @media screen and (max-width: $mobile-width + 39px) {
+    @content;
+  }
+}
+
+// Шрифты
+@mixin font($font: $font_regular) {
+
+  // **************  Arial  **************
+  @if $font == arial-b {
+    font-family: "Arial", sans-serif;
+    font-weight: 900;
+    font-style: normal;
+  }
+
+  // **************  Bitter  **************
+  @if $font == bitter-b {
+    font-family: 'Bitter', sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  // **************  Gilroy  **************
+  @if $font == gilroy {
+    font-family: "Gilroy", sans-serif;
+    font-weight: normal;
+    font-style: normal;
+  }
+  @if $font == gilroy-i {
+    font-family: "Gilroy", sans-serif;
+    font-weight: normal;
+    font-style: italic;
+  }
+
+  @if $font == gilroy-m {
+    font-family: "Gilroy", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  @if $font == gilroy-mi {
+    font-family: "Gilroy", sans-serif;
+    font-weight: 600;
+    font-style: italic;
+  }
+
+  @if $font == gilroy-b {
+    font-family: "Gilroy", sans-serif;
+    font-weight: bold;
+    font-style: normal;
+  }
+
+  @if $font == gilroy-bi {
+    font-family: "Gilroy", sans-serif;
+    font-weight: bold;
+    font-style: italic;
+  }
+
+  @if $font == gilroy-eb {
+    font-family: "Gilroy", sans-serif;
+    font-weight: 800;
+    font-style: normal;
+  }
+
+  // **************  Gotham  **************
+  @if $font == gotham {
+    font-family: "Gotham", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == gotham-i {
+    font-family: "Gotham", sans-serif;
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  @if $font == gotham-medium {
+    font-family: "Gotham", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  @if $font == gotham-bold {
+    font-family: "Gotham", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  @if $font == gotham-black {
+    font-family: "Gotham", sans-serif;
+    font-weight: 900;
+    font-style: normal;
+  }
+
+  // **************  Geometria  **************
+  @if $font == geometria-l {
+    font-family: "Geometria", sans-serif;
+    font-weight: 300;
+    font-style: normal;
+  }
+
+  @if $font == geometria-li {
+    font-family: "Geometria", sans-serif;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  @if $font == geometria {
+    font-family: "Geometria", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == geometria-i {
+    font-family: "Geometria", sans-serif;
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  @if $font == geometria-m {
+    font-family: "Geometria", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  @if $font == geometria-mi {
+    font-family: "Geometria", sans-serif;
+    font-weight: 500;
+    font-style: italic;
+  }
+
+  @if $font == geometria-b {
+    font-family: "Geometria", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  @if $font == geometria-bi {
+    font-family: "Geometria", sans-serif;
+    font-weight: 700;
+    font-style: italic;
+  }
+
+  @if $font == geometria-eb {
+    font-family: "Geometria", sans-serif;
+    font-weight: 800;
+    font-style: normal;
+  }
+
+  // **************  Montserrat  **************
+  @if $font == montserrat-el {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 200;
+    font-style: normal;
+  }
+
+  @if $font == montserrat {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == montserrat-i {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  @if $font == montserrat-m {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  @if $font == montserrat-smb {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  @if $font == montserrat-b {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  @if $font == montserrat-bi {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 700;
+    font-style: italic;
+  }
+
+  @if $font == montserrat-eb {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 800;
+    font-style: normal;
+  }
+
+  // **************  Lora  **************
+  @if $font == lora {
+    font-family: "Lora", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == lora-smb {
+    font-family: "Lora", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  @if $font == lora-b {
+    font-family: "Lora", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  // **************  Prata  **************
+  @if $font == prata {
+    font-family: "Prata", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  // **************  Mont  **************
+  @if $font == mont-l {
+    font-family: "Mont", sans-serif;
+    font-weight: 300;
+    font-style: normal;
+  }
+
+  @if $font == mont {
+    font-family: "Mont", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == mont-i {
+    font-family: "Mont", sans-serif;
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  @if $font == mont-m {
+    font-family: "Mont", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  @if $font == mont-sb {
+    font-family: "Mont", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  @if $font == mont-sbi {
+    font-family: "Mont", sans-serif;
+    font-weight: 600;
+    font-style: italic;
+  }
+
+  @if $font == mont-b {
+    font-family: "Mont", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  @if $font == mont-bi {
+    font-family: "Mont", sans-serif;
+    font-weight: 700;
+    font-style: italic;
+  }
+
+  @if $font == mont-thin {
+    font-family: "Mont", sans-serif;
+    font-weight: 750;
+    font-style: normal;
+  }
+
+  @if $font == mont-black {
+    font-family: "Mont", sans-serif;
+    font-weight: 800;
+    font-style: normal;
+  }
+
+  @if $font == mont-heavy {
+    font-family: "Mont", sans-serif;
+    font-weight: 900;
+    font-style: normal;
+  }
+
+  // **************  Manrope  **************
+  @if $font == manrope {
+    font-family: "Manrope", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == manrope-m {
+    font-family: "Manrope", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  @if $font == manrope-sb {
+    font-family: "Manrope", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  @if $font == manrope-eb {
+    font-family: "Manrope", sans-serif;
+    font-weight: 800;
+    font-style: normal;
+  }
+
+  @if $font == manrope-b {
+    font-family: 'Manrope', sans-serif;
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  // **************  Proxima  **************
+  @if $font == proxima {
+    font-family: "Proxima", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == proxima-medium {
+    font-family: "Proxima", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  @if $font == proxima-bold {
+    font-family: "Proxima", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  @if $font == proxima-semibold {
+    font-family: "Proxima", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  @if $font == proxima-black {
+    font-family: "Proxima", sans-serif;
+    font-weight: 900;
+    font-style: normal;
+  }
+
+  // **************  Jost  **************
+  @if $font == jost-bold {
+    font-family: "Jost", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  // **************  Arkhip  **************
+  @if $font == arkhip {
+    font-family: "Arkhip", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  // **************  Futura  **************
+  @if $font == futura-l {
+    font-family: "Futura PT", sans-serif;
+    font-weight: 300;
+    font-style: normal;
+  }
+
+  @if $font == futura {
+    font-family: "Futura PT", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == futura-m {
+    font-family: "Futura PT", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  @if $font == futura-h {
+    font-family: "Futura PT", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  @if $font == futura-b {
+    font-family: "Futura PT", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  @if $font == futura-black {
+    font-family: "Futura PT", sans-serif;
+    font-weight: 900;
+    font-style: normal;
+  }
+
+  // **************  Lato  **************
+  @if $font == Lato-light {
+    font-family: "Lato", sans-serif;
+    font-weight: 300;
+    font-style: normal;
+  }
+
+  @if $font == Lato-light-i {
+    font-family: "Lato", sans-serif;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  @if $font == Lato-regular {
+    font-family: "Lato", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == Lato {
+    font-family: "Lato", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  @if $font == Lato-semibold {
+    font-family: "Lato", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  @if $font == Lato-bold {
+    font-family: "lato", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  @if $font == Lato-bold-i {
+    font-family: "lato", sans-serif;
+    font-weight: 700;
+    font-style: italic;
+  }
+
+  @if $font == Lato-black {
+    font-family: "lato", sans-serif;
+    font-weight: 900;
+    font-style: normal;
+  }
+
+  @if $font == Lato-black-i {
+    font-family: "lato", sans-serif;
+    font-weight: 900;
+    font-style: italic;
+  }
+
+  // **************  RoadRadio  **************
+  @if $font == RoadRadio-light {
+    font-family: "RoadRadio", sans-serif;
+    font-weight: 300;
+    font-style: normal;
+  }
+
+  @if $font == RoadRadio {
+    font-family: "RoadRadio", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == roadradio-b {
+    font-family: "RoadRadio", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  @if $font == roadradio-bi {
+    font-family: "RoadRadio", sans-serif;
+    font-weight: 700;
+    font-style: italic;
+  }
+
+  @if $font == RoadRadio-black {
+    font-family: "RoadRadio", sans-serif;
+    font-weight: 900;
+    font-style: normal;
+  }
+
+  // **************  Commissioner  **************
+  @if $font == comm {
+    font-family: "Commissioner", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == comm-m {
+    font-family: "Commissioner", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  @if $font == comm-mi {
+    font-family: "Commissioner", sans-serif;
+    font-weight: 500;
+    font-style: italic;
+  }
+
+  @if $font == comm-sb {
+    font-family: "Commissioner", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  @if $font == comm-b {
+    font-family: "Commissioner", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  @if $font == comm-bi {
+    font-family: "Commissioner", sans-serif;
+    font-weight: 700;
+    font-style: italic;
+  }
+
+  // **************  Open Sans  **************
+  @if $font == opensans {
+    font-family: "Open Sans", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == opensans-l {
+    font-family: "Open Sans", sans-serif;
+    font-weight: 300;
+    font-style: normal;
+  }
+
+  @if $font == opensans-i {
+    font-family: "Open Sans", sans-serif;
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  @if $font == opensans-ib {
+    font-family: "Open Sans", sans-serif;
+    font-weight: 600;
+    font-style: italic;
+  }
+
+  @if $font == opensans-m {
+    font-family: "Open Sans", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  @if $font == opensans-sb {
+    font-family: "Open Sans", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  @if $font == opensans-b {
+    font-family: "Open Sans", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  @if $font == opensans-bi {
+    font-family: "Open Sans", sans-serif;
+    font-weight: 700;
+    font-style: italic;
+  }
+
+  // **************  Roboto  **************
+  @if $font == Roboto-l {
+    font-family: "Roboto", sans-serif;
+    font-weight: 300;
+    font-style: normal;
+  }
+
+  @if $font == Roboto {
+    font-family: "Roboto", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == Roboto-m {
+    font-family: "Roboto", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  @if $font == Roboto-b {
+    font-family: "Roboto", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  @if $font == Roboto-bl {
+    font-family: "Roboto", sans-serif;
+    font-weight: 900;
+    font-style: normal;
+  }
+
+  // **************  Exo  **************
+  @if $font == Exo-m {
+    font-family: "Exo", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  @if $font == Exo-sb {
+    font-family: "Exo", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  @if $font == Exo-b {
+    font-family: "Exo", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  // **************  Exo2  **************
+  @if $font == Exo2 {
+    font-family: "Exo2", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == Exo2-m {
+    font-family: "Exo2", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  @if $font == Exo2-sb {
+    font-family: "Exo2", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  @if $font == Exo2-b {
+    font-family: "Exo2", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  // **************  Raleway  **************
+  @if $font == Raleway-l {
+    font-family: "Raleway", sans-serif;
+    font-weight: 300;
+    font-style: normal;
+  }
+
+  @if $font == Raleway {
+    font-family: "Raleway", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == Raleway-m {
+    font-family: "Raleway", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  @if $font == Raleway-sb {
+    font-family: "Raleway", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  @if $font == Raleway-b {
+    font-family: "Raleway", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  @if $font == Raleway-eb {
+    font-family: "Raleway", sans-serif;
+    font-weight: 800;
+    font-style: normal;
+  }
+
+  // **************  ProximaNova  **************
+  @if $font == ProximaNova {
+    font-family: "ProximaNova", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == ProximaNova-sb {
+    font-family: "ProximaNova", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  @if $font == ProximaNova-b {
+    font-family: "ProximaNova", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  // **************  NunitoSans  **************
+  @if $font == nunito {
+    font-family: "NunitoSans", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == nunito-semibold {
+    font-family: "NunitoSans", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  @if $font == nunito-bold {
+    font-family: "NunitoSans", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  // **************  Philosopher  **************
+  @if $font == philosopher {
+    font-family: "Philosopher", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == philosopher-b {
+    font-family: "Philosopher", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  // ***********  Inter  **************
+
+  @if $font == inter-t {
+    font-family: "Inter", sans-serif;
+    font-weight: 100;
+    font-style: normal;
+  }
+
+  @if $font == inter-ti {
+    font-family: "Inter", sans-serif;
+    font-weight: 100;
+    font-style: italic;
+  }
+
+  @if $font == inter-el {
+    font-family: "Inter", sans-serif;
+    font-weight: 200;
+    font-style: normal;
+  }
+
+  @if $font == inter-eli {
+    font-family: "Inter", sans-serif;
+    font-weight: 200;
+    font-style: italic;
+  }
+
+  @if $font == inter-l {
+    font-family: "Inter", sans-serif;
+    font-weight: 300;
+    font-style: normal;
+  }
+
+  @if $font == inter-li {
+    font-family: "Inter", sans-serif;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  @if $font == inter {
+    font-family: "Inter", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == inter-i {
+    font-family: "Inter", sans-serif;
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  @if $font == inter-m {
+    font-family: "Inter", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  }
+
+
+  @if $font == inter-mi {
+    font-family: "Inter", sans-serif;
+    font-weight: 500;
+    font-style: italic;
+  }
+
+  @if $font == inter-sb {
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+
+  @if $font == inter-sbi {
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-style: italic;
+  }
+
+  @if $font == inter-b {
+    font-family: "Inter", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+
+  @if $font == inter-bi {
+    font-family: "Inter", sans-serif;
+    font-weight: 700;
+    font-style: italic;
+  }
+
+  @if $font == inter-bl {
+    font-family: "Inter", sans-serif;
+    font-weight: 800;
+    font-style: normal;
+  }
+
+  @if $font == inter-bli {
+    font-family: "Inter", sans-serif;
+    font-weight: 800;
+    font-style: italic;
+  }
+
+  @if $font == inter-black {
+    font-family: "Inter", sans-serif;
+    font-weight: 900;
+    font-style: normal;
+  }
+
+  // ***********  Involve  **************
+  @if $font == involve {
+    font-family: "Involve", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == involve-i {
+    font-family: "Involve", sans-serif;
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  @if $font == involve-m {
+    font-family: "Involve", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  @if $font == involve-sb {
+    font-family: "Involve", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  @if $font == involve-b {
+    font-family: "Involve", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  // ***********  interTight  **************
+  @if $font == interTight {
+    font-family: "interTight", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == interTight-m {
+    font-family: "interTight", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  @if $font == interTight-sb {
+    font-family: "interTight", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  @if $font == interTight-b {
+    font-family: "interTight", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  @if $font == interTight-eb {
+    font-family: "interTight", sans-serif;
+    font-weight: 800;
+    font-style: normal;
+  }
+
+  // ***********  TenorSans  **************
+
+  @if $font == tenorsans {
+    font-family: "TenorSans", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  // ***********  Cormorant Garamond  **************
+
+  @if $font == cormorant-sbi {
+    font-family: "Cormorant Garamond", sans-serif;
+    font-weight: 600;
+    font-style: italic;
+  }
+
+  @if $font == cormorant-sb {
+    font-family: "Cormorant Garamond", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  // ***********  Cormorant Infant  **************
+  @if $font == cormorant-infant-b {
+    font-family: "CormorantInfant", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  // ***********  Cormorant SC  **************
+  @if $font == cormorant-sc {
+    font-family: "CormorantSC", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  }
+  @if $font == cormorant-scb {
+    font-family: "CormorantSC", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  // ***********  Alegreya Sans  **************
+  @if $font == alegreya {
+    font-family: "AlegreyaSans", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+  @if $font == alegreya-m {
+    font-family: "AlegreyaSans", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  }
+  @if $font == alegreya-b {
+    font-family: "AlegreyaSans", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  // ***********  Caveat  **************
+
+  @if $font == caveat {
+    font-family: "Caveat", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == caveat-b {
+    font-family: "Caveat", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  // *********** Unbounded **************
+
+  @if $font == undounded-l {
+    font-family: "Unbounded", sans-serif;
+    font-weight: 300;
+    font-style: normal;
+  }
+
+  @if $font == undounded {
+    font-family: "Unbounded", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+  @if $font == undounded-b {
+    font-family: "Unbounded", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  // ***********  Soniano  **************
+  @if $font == soniano {
+    font-family: "Soniano Sans Unicode", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  // ***********  Vela Sans  **************
+  @if $font == velasans-el {
+    font-family: "Vela Sans", sans-serif;
+    font-weight: 200;
+    font-style: normal;
+  }
+
+  @if $font == velasans-l {
+    font-family: "Vela Sans", sans-serif;
+    font-weight: 300;
+    font-style: normal;
+  }
+
+  @if $font == velasans {
+    font-family: "Vela Sans", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == velasans-m {
+    font-family: "Vela Sans", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  @if $font == velasans-sb {
+    font-family: "Vela Sans", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  @if $font == velasans-b {
+    font-family: "Vela Sans", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  @if $font == velasans-eb {
+    font-family: "Vela Sans", sans-serif;
+    font-weight: 800;
+    font-style: normal;
+  }
+
+  @if $font == velasans-gx {
+    font-family: "Vela Sans GX", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  // ***********  Oswald  **************
+  @if $font == oswald-m {
+    font-family: "Oswald", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  // ***********  Golos Text  **************
+  @if $font == golos {
+    font-family: "Golos Text", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == golos-m {
+    font-family: "Golos Text", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  @if $font == golos-sb {
+    font-family: "Golos Text", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  @if $font == golos-b {
+    font-family: "Golos Text", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  // ***********  Prosto One  **************
+  @if $font == prosto {
+    font-family: "Prosto One", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  // ************ Bowler ***************
+  @if $font == bowler {
+    font-family: "Bowler", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+
+  // ************ Soyuz ****************
+  @if $font == soyuz-b {
+    font-family: "Soyuz Grotesk", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  // **************  Evolventa  **************
+  @if $font == evolventa {
+    font-family: "Evolventa", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == evolventa-b {
+    font-family: "Evolventa", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  @if $font == evolventa-bo {
+    font-family: "Evolventa", sans-serif;
+    font-weight: 700;
+    font-style: oblique;
+  }
+
+  // **************  Anjhay  **************
+  @if $font == anjhay {
+    font-family: "Anjhay", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  // **************  Onest  **************
+  @if $font == onest {
+    font-family: "Onest", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == onest-l {
+    font-family: "Onest", sans-serif;
+    font-weight: 300;
+    font-style: normal;
+  }
+
+  @if $font == onest-m {
+    font-family: "Onest", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  @if $font == onest-sb {
+    font-family: "Onest", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  @if $font == onest-b {
+    font-family: "Onest", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  // **************  Mulish  **************
+  @if $font == mulish {
+    font-family: "Mulish", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == mulish-m {
+    font-family: "Mulish", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  @if $font == mulish-sb {
+    font-family: "Mulish", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  @if $font == mulish-b {
+    font-family: "Mulish", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  @if $font == mulish-eb {
+    font-family: "Mulish", sans-serif;
+    font-weight: 800;
+    font-style: normal;
+  }
+
+  @if $font == mulish-black {
+    font-family: "Mulish", sans-serif;
+    font-weight: 900;
+    font-style: normal;
+  }
+
+  // **************  Geologica  **************
+  @if $font == geologica {
+    font-family: "Geologica", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == geologica-sb {
+    font-family: "Geologica", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  // **************  Onest  **************
+  @if $font == angst {
+    font-family: "Angst", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  // **************  Miedinger  **************
+  @if $font == miedinger {
+    font-family: "Miedinger", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == miedinger-b {
+    font-family: "Miedinger", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  // **************  Akrobat  **************
+  @if $font == akrobat-l {
+    font-family: "Akrobat", sans-serif;
+    font-weight: 300;
+    font-style: normal;
+  }
+
+  @if $font == akrobat {
+    font-family: "Akrobat", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == akrobat-sb {
+    font-family: "Akrobat", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  @if $font == akrobat-b {
+    font-family: "Akrobat", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  @if $font == akrobat-eb {
+    font-family: "Akrobat", sans-serif;
+    font-weight: 800;
+    font-style: normal;
+  }
+
+  @if $font == akrobat-black {
+    font-family: "Akrobat", sans-serif;
+    font-weight: 900;
+    font-style: normal;
+  }
+
+  // **************  Coolvetica  **************
+
+  @if $font == Сoolvetica {
+    font-family: "Сoolvetica", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  // **************  BitterPro  **************
+
+  @if $font == bitterPro {
+    font-family: "BitterPro", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == bitterPro-sb {
+    font-family: "BitterPro", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  @if $font == bitterPro-b {
+    font-family: "BitterPro", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  // **************  Arimo  **************
+
+  @if $font == arimo {
+    font-family: "Arimo", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == arimo-b {
+    font-family: "Arimo", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  // **************  NeutralFace  **************
+
+  @if $font == neutral-face {
+    font-family: "NeutralFace", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == neutral-face-b {
+    font-family: "NeutralFace", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  // **************  Rubik  **************
+  @if $font == rubik {
+    font-family: 'Rubik', sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == rubik-m {
+    font-family: 'Rubik', sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  @if $font == rubik-mi {
+    font-family: 'Rubik', sans-serif;
+    font-weight: 500;
+    font-style: italic;
+  }
+
+  @if $font == rubik-sb {
+    font-family: 'Rubik', sans-serif;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  @if $font == rubik-sbi {
+    font-family: 'Rubik', sans-serif;
+    font-weight: 600;
+    font-style: italic;
+  }
+
+  @if $font == rubik-b {
+    font-family: 'Rubik', sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  @if $font == rubik-i {
+    font-family: 'Rubik', sans-serif;
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  @if $font == rubik-li {
+    font-family: 'Rubik', sans-serif;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  @if $font == rubik-l {
+    font-family: 'Rubik', sans-serif;
+    font-weight: 300;
+    font-style: normal;
+  }
+
+  // **************  Noto Sans  **************
+
+  @if $font == noto-l {
+    font-family: "Noto Sans", sans-serif;
+    font-weight: 300;
+    font-style: normal;
+  }
+
+  @if $font == noto {
+    font-family: "Noto Sans", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == noto-m {
+    font-family: "Noto Sans", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  @if $font == noto-sb {
+    font-family: "Noto Sans", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  @if $font == noto-b {
+    font-family: "Noto Sans", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  // **************  AndadaPro  **************
+
+  @if $font == andada {
+    font-family: "AndadaPro", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == andada-sb {
+    font-family: "AndadaPro", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  @if $font == andada-sbi {
+    font-family: "AndadaPro", sans-serif;
+    font-weight: 600;
+    font-style: italic;
+  }
+
+  @if $font == andada-b {
+    font-family: "AndadaPro", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  @if $font == andada-bi {
+    font-family: "AndadaPro", sans-serif;
+    font-weight: 700;
+    font-style: italic;
+  }
+
+  // **************  Tektur  **************
+
+  @if $font == Tektur {
+    font-family: "Tektur", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == Tektur-sb {
+    font-family: "Tektur", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  // **************  FiraSans  **************
+
+  @if $font == FiraSans-r {
+    font-family: "FiraSans", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == FiraSans {
+    font-family: "FiraSans", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  // **************  Tinos  **************
+
+  @if $font == tinos {
+    font-family: "Tinos", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @if $font == tinos-i {
+    font-family: "Tinos", sans-serif;
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  @if $font == tinos-bi {
+    font-family: "Tinos", sans-serif;
+    font-weight: 700;
+    font-style: italic;
+  }
+
+  // **************  Sriracha Cyrillic  **************
+
+  @if $font == sriracha-cyrillic {
+    font-family: 'Sriracha Cyrillic', sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  // **************  Playfair Display  **************
+
+  @if $font == playfair-display-sb {
+    font-family: "PlayfairDisplay", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  // **************  Oddval  **************
+
+  @if $font == oddval-sb {
+    font-family: "Oddval", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  // **************  Comforter  **************
+
+  @if $font == comforter {
+    font-family: "Comforter", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  // **************  CatLinz  **************
+
+  @if $font == catlinz {
+    font-family: "CatLinz", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+}

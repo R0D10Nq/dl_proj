@@ -1,0 +1,22 @@
+{
+  "name": "dl-landing-platform",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "prod:landing": "cross-env SITE=$npm_config_site vite build",
+    "dev": "vite",
+    "prod": "node scripts/generate-scss-entry.js && vite build",
+    "copy-assets": "npx vite --config vite.static.copy.js && echo 'Assets copied!'",
+    "copy-assets:manual": "mkdir -p _sites/mia_clinic_local__ru/static/mia_clinic_local__ru/img && cp -r modules/m-first-screen/mia_clinic__ru/images/* _sites/mia_clinic__ru/static/mia_clinic__ru/img/ || echo 'No images to copy'",
+    "convert-webp": "node convert-to-webp.js"
+  },
+  "devDependencies": {
+    "cross-env": "^7.0.3",
+    "glob": "^11.0.2",
+    "js-yaml": "^4.1.0",
+    "sass": "^1.87.0",
+    "sass-loader": "^16.0.5",
+    "vite": "^6.3.5",
+    "vite-plugin-static-copy": "^2.3.1"
+  }
+}

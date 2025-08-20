@@ -1,0 +1,37 @@
+{#
+  skeleton/base.html
+  Базовый шаблон для всех лендингов платформы.
+  Используй блоки {% block имя %}{% endblock %} для переопределения контента в дочерних шаблонах.
+#}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Лендинг{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% block meta %}{% endblock %}
+    {% block styles %}
+        <link rel="stylesheet" href="/static/skeleton/base.css">
+    {% endblock %}
+</head>
+<body>
+<header>
+    {% block header %}
+        <h1>Платформа лендингов</h1>
+    {% endblock %}
+</header>
+<main>
+    {% block content %}
+        <p>Контент лендинга…</p>
+    {% endblock %}
+</main>
+<footer>
+    {% block footer %}
+        <small>&copy; {% now "Y" %} Платформа лендингов</small>
+    {% endblock %}
+</footer>
+{% block scripts %}
+    <script src="/static/skeleton/base.js"></script>
+{% endblock %}
+</body>
+</html>

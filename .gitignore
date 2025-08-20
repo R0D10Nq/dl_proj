@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.log
+*.pot
+*.pyc
+*.pyo
+*.env
+.env*
+db.sqlite3
+/static/
+/media/
+.DS_Store
+*.swp
+.idea/
+.vscode/
+*.bak
+*.orig
+*.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+.eggs/
+*.egg
+*.pkl
+*.migrations/
+celerybeat-schedule
+*.db
+*.tgz
+*.tar.gz
+*.egg-info/
+
+# VSCode
+.vscode/

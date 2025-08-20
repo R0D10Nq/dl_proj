@@ -1,0 +1,7 @@
+{% extends "example_local__ru/base.html" %}
+{% load static %}
+{% block content %}
+    {% for tpl in tpls %}
+        {% include tpl %}
+    {% endfor %}
+{% endblock %}

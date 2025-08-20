@@ -1,0 +1,4 @@
+modules:
+  - m-header
+  - m-first-screen
+  - m-footer

@@ -1,0 +1,313 @@
+.banner-holidays {
+  padding-top: 20px;
+  padding-bottom: 22px;
+  background-color: var(--highlights_color);
+
+  .h2 {
+    //@include font($font_regular);
+    text-align: center;
+    font-size: 22px;
+    line-height: 27px;
+    color: #fff;
+  }
+}
+
+.new-year-style {
+
+  .header {
+    padding-top: 82px;
+  }
+}
+
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 20;
+}
+
+.header_holidays {
+  top: 69px;
+}
+
+.header__grid {
+  //@include flex-vertical;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+.header__address {
+  margin-left: 140px;
+
+  span {
+    //@include font($font_semiBold);
+    display: block;
+    font-size: 16px;
+    line-height: 18px;
+    color: var(--highlights_color);
+  }
+
+  .header__place {
+    display: inline;
+  }
+}
+
+.header__work-time {
+  margin-left: 107px;
+
+  span {
+    //@include font($font_semiBold);
+    display: block;
+    font-size: 14px;
+    line-height: 18px;
+    color: var(--highlights_color);
+  }
+}
+
+.header__phone {
+  margin-left: auto;
+
+  .phone {
+    //@include font($font_bold);
+    color: var(--accent_text);
+    font-size: 26px;
+    line-height: 32px;
+    text-align: right;
+  }
+
+  .indication {
+    //@include flex-vertical;
+    justify-content: flex-end;
+    font-size: 16px;
+    line-height: 20px;
+
+    &::before {
+      content: '';
+      display: block;
+      width: 7px;
+      height: 7px;
+      min-width: 7px;
+      margin-right: 6px;
+      border-radius: 50%;
+      background-color: var(--not-work_color);
+    }
+
+    .indication_active {
+      display: none;
+    }
+
+    &.active {
+
+      &::before {
+        background-color: var(--work_color);
+      }
+
+      .indication_active {
+        display: inline;
+      }
+
+      .indication_inactive {
+        display: none;
+      }
+    }
+  }
+}
+
+//@include laptop {
+@media screen and (max-width: 1320px) {
+
+  .banner-holidays {
+    padding-top: 21px;
+    padding-bottom: 21px;
+
+    .h2 {
+      font-size: 18px;
+      line-height: 20px;
+    }
+  }
+
+  .header_holidays {
+    top: 62px;
+  }
+
+  .header__grid {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  .header__logo {
+    margin-right: 10px;
+
+    svg {
+      width: 150px;
+    }
+  }
+
+  .header__address {
+    margin-left: auto;
+    font-size: 15px;
+
+    span {
+      font-size: inherit;
+    }
+  }
+
+  .header__work-time {
+    margin-left: 119px;
+    font-size: 15px;
+
+    span {
+      font-size: 14px;
+    }
+  }
+
+  .header__phone {
+    margin-left: 100px;
+
+    .phone {
+      font-size: 21px;
+      line-height: 26px;
+    }
+
+    .indication {
+      font-size: 13px;
+      line-height: 16px;
+    }
+  }
+}
+
+//@include tablet {
+@media screen and (max-width: 1023px) {
+
+  .banner-holidays {
+    padding-top: 11px;
+    padding-bottom: 11px;
+
+    .h2 {
+      max-width: 372px;
+      margin-left: auto;
+      margin-right: auto;
+      font-size: 17px;
+      line-height: 20px;
+    }
+  }
+
+  .header__grid {
+    padding-top: 23px;
+    padding-bottom: 23px;
+  }
+
+  .header__logo {
+
+    svg {
+      width: 131px;
+    }
+  }
+
+  .header__address {
+    font-size: 14px;
+  }
+
+  .header__work-time {
+    margin-left: 56px;
+    font-size: 13px;
+
+    span {
+      font-size: 12px;
+    }
+  }
+
+  .header__phone {
+    margin-left: 75px;
+
+    .phone {
+      font-size: 17px;
+      line-height: 21px;
+    }
+
+    .indication {
+      font-size: 12px;
+      line-height: 15px;
+    }
+  }
+}
+
+//@include mobile {
+@media screen and (max-width: 767px) {
+
+  .banner-holidays {
+    padding-top: 15px;
+    padding-bottom: 16px;
+
+    .h2 {
+      max-width: 259px;
+      font-size: 15px;
+      line-height: 18px;
+    }
+  }
+
+  .header_holidays {
+    top: 67px;
+  }
+
+  .header__grid {
+    flex-wrap: wrap;
+    padding-top: 5px;
+    padding-bottom: 23px;
+  }
+
+  .header__logo {
+
+    svg {
+      width: 131px;
+    }
+  }
+
+  .header__address {
+    order: 1;
+    margin-left: auto;
+  }
+
+  .header__work-time {
+    display: none;
+  }
+
+  .header__phone {
+    margin-left: 13px;
+    margin-right: 20px;
+
+    .phone {
+      font-size: 18px;
+      line-height: 32px;
+    }
+
+    .indication {
+      justify-content: flex-start;
+      padding-left: 5px;
+    }
+  }
+}
+
+@media screen and (max-width: 530px) {
+
+  .header__logo {
+    margin-right: auto;
+  }
+
+  .header__address {
+    flex-basis: 100%;
+    order: 1;
+    margin-left: auto;
+    margin-top: 10px;
+
+    span {
+      display: initial;
+    }
+  }
+
+  .header__phone {
+    margin-right: 0;
+    margin-left: -2px;
+  }
+}

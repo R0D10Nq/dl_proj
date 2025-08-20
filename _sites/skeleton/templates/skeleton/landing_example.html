@@ -1,0 +1,32 @@
+{# Пример дочернего шаблона лендинга, наследующего skeleton/base.html #}
+{% extends "skeleton/base.html" %}
+
+{% block title %}{{ title|default:"Пример лендинга" }}{% endblock %}
+
+{% block content %}
+    <h2>{{ subtitle|default:"Добро пожаловать!" }}</h2>
+    <p>{{ hero_text|default:"Это тестовый лендинг на базе skeleton." }}</p>
+    {% load render_module %}
+    {% render_module "hero" %}
+    <section class="features">
+        <h3>Преимущества платформы</h3>
+        <ul>
+            {% for feature in elists.features %}
+                <li>
+                    <strong>{{ feature.title }}</strong>: {{ feature.description }}
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+    <section class="reviews">
+        <h3>Отзывы пользователей</h3>
+        <ul>
+            {% for review in elists.reviews %}
+                <li>
+                    <blockquote>“{{ review.text }}”</blockquote>
+                    <div class="author">— {{ review.author }}</div>
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+{% endblock %}

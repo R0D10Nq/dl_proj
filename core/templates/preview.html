@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Preview: {{ landing_name }}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/preview.css' %}">
+</head>
+<body>
+<h1>Редактирование YAML для лендинга: {{ landing_name }}</h1>
+<div class="preview-container">
+    <div class="preview-sidebar">
+        <h3>Файлы</h3>
+        <ul id="file-list" style="list-style:none; padding:0;" data-landing-name="{{ landing_name }}" data-current-file="{{ current_file }}">
+            {% for f in files %}
+            <li><a href="#" data-file="{{ f }}" class="file-link {% if f == current_file %}active{% endif %}">{{ f }}</a></li>
+            {% endfor %}
+        </ul>
+    </div>
+    <div class="preview-editor">
+        <textarea id="yaml">{{ yaml|escape }}</textarea>
+        <br>
+        <button id="save">Сохранить</button>
+        <span id="status" class="status"></span>
+    </div>
+</div>
+
+<script src="{% static 'js/preview.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+.m-prices {
+  background: #f7f7f7;
+  padding: 40px 0;
+
+  .m-prices__title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 24px;
+  }
+
+  .m-prices__list {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-bottom: 24px;
+  }
+
+  .m-prices__item {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    padding: 24px 32px;
+    min-width: 200px;
+    text-align: center;
+
+    .m-prices__name {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .m-prices__value {
+      font-size: 1.4rem;
+      color: #2876d3;
+    }
+  }
+
+  .m-prices__note {
+    text-align: center;
+    color: #888;
+    font-size: 1rem;
+  }
+}

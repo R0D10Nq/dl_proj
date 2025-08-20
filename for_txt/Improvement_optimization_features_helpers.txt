@@ -1,0 +1,35 @@
+## 1. Оптимизация загрузки данных и рендера
+- [x] Кешировать результат `load_all_yaml_data` и `load_elists` с помощью `functools.lru_cache` или `@cache_page`.
+- [x] Использовать `django.views.decorators.cache.cache_page` для целевых view (landing, API).
+
+## 2. Синхронизация файлового хранилища и БД
+- [x] Реализовать `manage.py import_yaml` для импорта данных из `_sites/*/data/*.yaml` в модели `Landing`, `Module`, `EList`.
+- [x] В рендере использовать ORM (`select_related`/`prefetch_related`) вместо прямого чтения файлов.
+- [x] Мигрировали на встроенный JSONField вместо postgres JSONField.
+
+## 3. Логирование и отладка
+- [x] Заменить `print(...)` в `core/views.py` на логгер (`logger.debug/info/warning`).
+- [x] Настроить вывод стектрейсов и формирование красивых сообщений об ошибках.
+
+## 4. Template tags и фильтры
+- [x] Создать кастомный тег `{% render_modules <landing_name> %}` в `core/templatetags/modules_tags.py`.
+- [x] Добавить фильтры:
+  - `|markdown` — преобразование Markdown → HTML;
+  - `|truncate_words` — усечение текста по словам;
+  - `|pretty_date` — человекочитаемое форматирование даты;
+  - `|currency` — формат валюты по локали.
+
+## 5. Контекстные процессоры
+- [x] Реализовать `core/context_processors.py` с общими данными (логотип, навигация, копирайт).
+- [x] Подключить в настройках Django.
+
+## 6. API-эндпоинты
+- [x] `GET /api/landing/<slug>/modules/` — возвращает JSON-список блоков.
+- [x] `POST /api/feedback/` — сохраняет отзыв в БД (модель `Feedback`).
+
+## 7. Утилиты CLI
+- [x] `manage.py generate_module <name>` — scaffold нового модуля (`modules/<name>/mainpage`).
+- [x] `manage.py sync_static_modules` — копирует статические файлы всех модулей в `static_build/`.
+
+## 8. Интерактивный preview
+- [ ] Добавить режим `/preview/<landing>/?edit=true` с формой онлайн-редактирования YAML и API для сохранения.

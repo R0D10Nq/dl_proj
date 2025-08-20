@@ -1,0 +1,24 @@
+Django>=5.1,<6.0
+psycopg2-binary>=2.9  # если нужен PostgreSQL
+PyYAML>=6.0
+django-admin-sortable2>=2.2
+django-ckeditor>=6.7
+Pillow>=10.0
+# Для JSONField в старых версиях Django (уже 5.1+)
+django-json-widget>=2.0
+django-environ>=0.9.0       # работа с .env
+django-redis>=5.2.0         # кэш через Redis
+django-debug-toolbar>=3.7.0 # отладка
+pytest-django>=4.5.2        # тесты
+pre-commit>=2.20.0          # хуки
+black>=23.3.0               # автоформат
+isort>=5.11.4               # сортировка импортов
+flake8>=6.0.0               # линтер
+djlint>=1.10.0              # линтер Django-шаблонов
+whitenoise>=6.3.0
+
+# Testing and analysis tools
+pytest
+coverage
+mypy
+jsonschema
